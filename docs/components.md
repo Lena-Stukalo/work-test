@@ -11,18 +11,18 @@ src/
 │   ├── ui/           базові: кнопки, поля, текст, бейджі, пагінація… (import з '@/components/ui')
 │   ├── layout/       PageLayout, PageHeader
 │   ├── Loader/       спінер завантаження
-│   ├── Icon/         іконки з макета
+│   ├── Icon/         іконки з макета (icons.ts, згенеровано) + власні в тому ж стилі (extraIcons.ts)
 │   ├── vacancy/      VacancyCard, VacancyList, скелетони
 │   └── favorites/    FavoritesLink
-├── modals/           Modal, ErrorModal, ModalProvider + useErrorModal (import з '@/modals')
+├── modals/           Modal, ErrorModal, ErrorModalProvider + useErrorModal (import з '@/modals')
 ├── state/            стан: TanStack Query (import з '@/state', див. docs/state.md)
-│   ├── hooks/        useVacancies, useVacancy, useCities, useFavoriteVacancies, useToggleFavorite
-│   ├── queries.ts    queryOptions для кожного ендпоінта
-│   ├── queryKeys.ts  фабрика ключів
-│   ├── favoritesCache.ts  optimistic update «сердечка»
-│   └── queryClient.ts     налаштування QueryClient, політика повторів
-├── api/              HTTP-клієнт, типи, обхід сторінок для збережених
-├── hooks/            UI-хуки: useMediaQuery, useScrollToTop
+│   ├── queries.ts    queryOptions для кожного ендпоінта; queryKeys.ts — фабрика ключів
+│   ├── use*.ts       useVacancies, useVacancy, useFavoriteVacancies, useToggleFavorite
+│   ├── favoritesBatches.ts  завантаження збережених порціями по 2 сторінки
+│   ├── favoritesCache.ts    optimistic update «сердечка» з точковим відкатом
+│   └── queryClient.ts       налаштування QueryClient, політика повторів
+├── api/              HTTP-клієнт, zod-схеми, типи, формат параметрів списку (vacanciesQuery.ts)
+├── hooks/            UI-хуки: useMediaQuery, useScrollToTopOnNavigation
 ├── lib/              cn, форматери, errors, media, searchParams
 ├── styles/           index.css (тема Tailwind), logo.ts
 ├── app/              провайдери, DevTools
@@ -51,28 +51,31 @@ tests/
 
 ## Базові (`src/components/ui`)
 
-| Компонент             | Що це в макеті                     | Основні пропси                                                                                 |
-| --------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `Heading`             | заголовки сторінок і блоків        | `level` (h1–h4, семантика), `variant` (вигляд), `color`, `className`                           |
-| `Text`                | будь-який текст                    | `variant` (`body-sm`, `emphasis` …), `color` (`fg-muted` …), `as`, `truncate`                  |
-| `Button`              | «Знайти»                           | `variant`: `primary` \| `secondary`, `fullWidth`, `iconStart`, `isLoading`                     |
-| `ButtonLink`          | кнопка-посилання                   | як `Button` + пропси `Link`                                                                    |
-| `IconButton`          | квадрат 44×44 з іконкою            | `label` (обов'язковий aria-label)                                                              |
-| `FavoriteButton`      | сердечко в картці                  | `active`, `vacancyTitle` (для aria-label)                                                      |
-| `FavoriteToggle`      | «Зберегти / Збережено» на деталях  | `active`; на mobile на всю ширину                                                              |
-| `BackLink`            | «← До списку вакансій»             | пропси `Link`                                                                                  |
-| `TextField`           | пошук, «Зарплата від»              | `label`, `hideLabel` (за замовч. true), `icon`, `error`; приймає `ref` → працює з `register()` |
-| `Select`              | «Усі міста» (нативний select)      | `label`, `hideLabel`, `error`, `<option>` дітьми                                               |
-| `Checkbox`            | «Віддалено»                        | пропси input, підпис дітьми                                                                    |
-| `Tag`, `TagList`      | теги навичок                       | `TagList` — `ul`, `Tag` — `li`                                                                 |
-| `Badge`, `BadgeGroup` | «Гаряча», «Вакансію закрито»       | `variant`: `hot` \| `closed`, `size`: `sm` \| `lg`                                             |
-| `CompanyLogo`         | логотип / літера                   | `name`, `src`, `size`: `card` \| `details`, `dimmed`                                           |
-| `Pagination`          | пагінація                          | `page`, `pages`, `getHref(page)` — посилання, стан у URL                                       |
-| `Surface`             | біла картка з обведенням           | `variant`: `card` \| `details` \| `plain`, `as`                                                |
-| `Divider`             | розділювач на деталях              | —                                                                                              |
-| `Skeleton`            | заглушка завантаження              | розмір — через `className`                                                                     |
-| `StateMessage`        | порожній стан / помилка в сторінці | `title`, `description`, `icon`, `action`, `tone`                                               |
-| `VisuallyHidden`      | текст лише для скрінрідера         | `as`                                                                                           |
+| Компонент             | Що це в макеті                                                                              | Основні пропси                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Heading`             | заголовки сторінок і блоків                                                                 | `level` (h1–h4, семантика), `variant` (вигляд), `color`, `className`                           |
+| `Text`                | будь-який текст                                                                             | `variant` (`body-sm`, `emphasis` …), `color` (`fg-muted` …), `as`, `truncate`                  |
+| `Button`              | «Знайти»                                                                                    | `variant`: `primary` \| `secondary`, `fullWidth`, `iconStart`, `isLoading`                     |
+| `ButtonLink`          | кнопка-посилання                                                                            | як `Button` + пропси `Link`                                                                    |
+| `IconButton`          | квадрат 44×44 з іконкою                                                                     | `label` (обов'язковий aria-label)                                                              |
+| `FavoriteButton`      | сердечко в картці                                                                           | `active`, `vacancyTitle` (для aria-label)                                                      |
+| `FavoriteToggle`      | «Зберегти / Збережено» на деталях                                                           | `active`; на mobile на всю ширину                                                              |
+| `BackLink`            | «← До списку вакансій»                                                                      | пропси `Link`                                                                                  |
+| `Field`               | обв'язка поля: `id`, підпис, рамка 44px, текст помилки, `aria-invalid` / `aria-describedby` | `label`, `hideLabel`, `error`, `children(control)` — контрол отримує id і aria-атрибути        |
+| `TextField`           | пошук, «Зарплата від»                                                                       | `label`, `hideLabel` (за замовч. true), `icon`, `error`; приймає `ref` → працює з `register()` |
+| `Select`              | «Усі міста» (нативний select)                                                               | `label`, `hideLabel`, `error`, `<option>` дітьми                                               |
+| `Checkbox`            | «Віддалено»                                                                                 | пропси input, підпис дітьми                                                                    |
+| `Tag`, `TagList`      | теги навичок                                                                                | `TagList` — `ul`, `Tag` — `li`                                                                 |
+| `Badge`, `BadgeGroup` | «Гаряча», «Вакансію закрито»                                                                | `variant`: `hot` \| `closed`, `size`: `sm` \| `lg`                                             |
+| `CompanyLogo`         | логотип / літера                                                                            | `name`, `src`, `size`: `card` \| `details`, `dimmed`                                           |
+| `Pagination`          | пагінація                                                                                   | `page`, `pages`, `getHref(page)` — посилання, стан у URL                                       |
+| `Surface`             | біла картка з обведенням                                                                    | `variant`: `card` \| `details` \| `plain`, `as`                                                |
+| `Divider`             | розділювач на деталях                                                                       | —                                                                                              |
+| `Skeleton`            | заглушка завантаження                                                                       | розмір — через `className`                                                                     |
+| `QueryErrorState`     | помилка завантаження сторінки з «Спробувати ще раз» (лоадер під час повтору)                | `title`, `description`, `onRetry`, `isRetrying`                                                |
+| `FavoriteIcon`        | сердечко: контур / заповнене акцентне — для `FavoriteButton` і `FavoriteToggle`             | `active`                                                                                       |
+| `StateMessage`        | порожній стан / помилка в сторінці                                                          | `title`, `description`, `icon`, `action`, `tone`                                               |
+| `VisuallyHidden`      | текст лише для скрінрідера                                                                  | `as`                                                                                           |
 
 Кожен компонент приймає `className` і зливає його через `cn()`, тож зовнішні класи перекривають базові.
 
@@ -89,11 +92,11 @@ tests/
 
 ## Модалки (`src/modals`)
 
-| Що                                  | Навіщо                                                                                                                                                                                  |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Modal`                             | базова модалка на нативному `<dialog>`: фокус усередині, Esc і клік по фону закривають, фокус повертається на кнопку, що її відкрила. Кнопки на mobile — колонкою, на desktop — у рядок |
-| `ErrorModal`                        | модалка помилки (`role="alertdialog"`): заголовок, пояснення, «Спробувати ще раз» з лоадером і «Закрити»                                                                                |
-| `ModalProvider` + `useErrorModal()` | глобальна модалка помилки: `showError({ title, message, onRetry })`. Якщо `onRetry` повертає проміс, кнопка показує лоадер, успіх закриває модалку, невдача лишає її відкритою          |
+| Що                                       | Навіщо                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Modal`                                  | базова модалка на нативному `<dialog>`: фокус усередині, Esc і клік по фону закривають, фокус повертається на кнопку, що її відкрила. Кнопки на mobile — колонкою, на desktop — у рядок                                                                                                                         |
+| `ErrorModal`                             | модалка помилки (`role="alertdialog"`): заголовок, пояснення, «Спробувати ще раз» з лоадером і «Закрити»                                                                                                                                                                                                        |
+| `ErrorModalProvider` + `useErrorModal()` | глобальна модалка помилки дії: `showError({ title, message, onRetry })`. Одна за раз, нова замінює попередню. Якщо `onRetry` повертає проміс — лоадер на кнопці, успіх закриває модалку, невдача лишає відкритою. Стан — поточна помилка й та, для якої триває повтор (порівняння за об'єктом, без лічильників) |
 
 **Де яка помилка:**
 
@@ -112,6 +115,7 @@ tests/
 | `VacancyFilters`                           | форма пошуку й фільтрів за макетом (`role="search"`) на React Hook Form + zod: значення з URL, валідація, «Знайти» / Enter, лоадер на кнопці (`isSearching`) |
 | `VacancyDetails`, `VacancyDetailsSkeleton` | сторінка деталей за макетом: шапка, факти, теги, опис; mobile — колонкою                                                                                     |
 | `VacancyFact`                              | факт «Місто / Зарплата / Опубліковано» (`dt` + `dd`)                                                                                                         |
+| `VacancyBadges`                            | бейджі «Гаряча» / «Вакансію закрито» (`size`: `sm` у картці, `lg` на деталях); без них нічого не рендерить                                                   |
 | `useToggleFavorite(vacancy)`               | збереження з optimistic update по всьому кешу, відкатом і модалкою помилки                                                                                   |
 | `useFavoriteVacancies()`                   | збережені порціями по 2 сторінки API, `fetchNextPage()` — ще порція (див. нижче)                                                                             |
 | `FavoritesLink`                            | «♡ Збережені вакансії» для шапки списку                                                                                                                      |
@@ -128,7 +132,7 @@ tests/
   фокус видно лише з клавіатури.
 - **Стан фільтрів і сторінок — в URL** (`Pagination` приймає `getHref`): посиланням можна поділитися,
   а «Назад» у браузері працює.
-- **Не-компоненти — в окремих файлах** (`variants.ts`, `paginationRange.ts`, `modalContext.ts`), інакше
+- **Не-компоненти — в окремих файлах** (`variants.ts`, `paginationRange.ts`, `errorModalContext.ts`), інакше
   ламається fast refresh. На Windows імена файлів не мають відрізнятися лише регістром
   (`pagination.ts` і `Pagination.tsx` конфліктують).
 
@@ -140,7 +144,7 @@ tests/
 **Дані.** В API немає ендпоінта для списку збережених, параметра-фільтра теж немає (перевірено:
 `favorite=1`, `isFavorite=1`, `saved=1` тощо ігноруються), розмір сторінки змінити не можна. Тому
 сторінка переглядає список `/vacancies` і відбирає `isFavorite` — **порціями по 2 сторінки API**
-(`useInfiniteQuery`, [api/favorites.ts](../src/api/favorites.ts)):
+(`useInfiniteQuery`, [state/favoritesBatches.ts](../src/state/favoritesBatches.ts)):
 
 1. Одразу — сторінки 1–2 (паралельно).
 2. «Завантажити більше» — ще 2 (3–4, 5–6, …), поки сторінки не закінчаться; тоді кнопка зникає.

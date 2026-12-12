@@ -1,6 +1,6 @@
 import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
-import { ModalProvider } from '@/modals'
+import { ErrorModalProvider } from '@/modals'
 import { QueryDevtools } from './QueryDevtools'
 import { createQueryClient } from '@/state/queryClient'
 
@@ -19,7 +19,7 @@ export function AppProviders({ children, queryClient: external }: AppProvidersPr
   const [queryClient] = useState(() => external ?? createQueryClient())
   return (
     <QueryClientProvider client={queryClient}>
-      <ModalProvider>{children}</ModalProvider>
+      <ErrorModalProvider>{children}</ErrorModalProvider>
       <QueryDevtools />
     </QueryClientProvider>
   )

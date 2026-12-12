@@ -4,15 +4,8 @@
  */
 export { createQueryClient, shouldRetryQuery } from './queryClient'
 export { cityKeys, vacancyKeys } from './queryKeys'
-export {
-  citiesQuery,
-  favoritesQuery,
-  normalizeVacanciesQuery,
-  vacanciesQuery,
-  vacancyQuery,
-} from './queries'
-export { useCities } from './hooks/useCities'
-export { useFavoriteVacancies, type FavoritesView } from './hooks/useFavoriteVacancies'
-export { useToggleFavorite } from './hooks/useToggleFavorite'
-export { useVacancies } from './hooks/useVacancies'
-export { useVacancy } from './hooks/useVacancy'
+export { citiesQuery, favoritesQuery, vacanciesQuery, vacancyQuery } from './queries'
+export { useFavoriteVacancies, type FavoritesView } from './useFavoriteVacancies'
+export { useToggleFavorite } from './useToggleFavorite'
+export { useVacancies } from './useVacancies'
+export { useVacancy } from './useVacancy'

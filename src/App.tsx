@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes, useLocation } from 'react-router'
+import { Route, Routes } from 'react-router'
 import { Loader } from './components/Loader'
-import { useScrollToTop } from './hooks/useScrollToTop'
+import { useScrollToTopOnNavigation } from './hooks/useScrollToTop'
 import { VacanciesPage } from './pages/VacanciesPage'
 
 /*
@@ -22,8 +22,7 @@ const NotFoundPage = lazy(() =>
 const UiKitPage = import.meta.env.DEV ? lazy(() => import('./pages/UiKitPage')) : null
 
 export function App() {
-  const { pathname } = useLocation()
-  useScrollToTop(pathname)
+  useScrollToTopOnNavigation()
 
   return (
     <Suspense fallback={<Loader size="lg" block label="Завантаження сторінки…" />}>

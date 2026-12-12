@@ -29,6 +29,7 @@ export type FavoritesBatch = {
  * В API немає ендпоінта для списку збережених і фільтра за ними, розмір сторінки фіксований (10).
  * Щоб не тягнути весь список одразу, сторінка збережених вантажить його порціями
  * по FAVORITES_PAGES_PER_BATCH сторінок (useInfiniteQuery, кнопка «Завантажити більше»).
+ * Це стратегія завантаження для кешу, а не запит до API, тому файл — у state/.
  */
 export async function fetchFavoritesBatch(
   range: FavoritesPageRange,

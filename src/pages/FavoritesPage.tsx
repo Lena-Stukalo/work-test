@@ -1,6 +1,14 @@
 import { Icon } from '@/components/Icon'
 import { PageHeader, PageLayout } from '@/components/layout/PageLayout'
-import { BackLink, Button, ButtonLink, Heading, StateMessage, Text } from '@/components/ui'
+import {
+  BackLink,
+  Button,
+  ButtonLink,
+  Heading,
+  QueryErrorState,
+  StateMessage,
+  Text,
+} from '@/components/ui'
 import { VacancyList, VacancyListSkeleton } from '@/components/vacancy/VacancyList'
 import { pluralize } from '@/lib/format'
 import { useFavoriteVacancies } from '@/state'
@@ -66,16 +74,10 @@ export function FavoritesPage() {
       {isPending ? (
         <VacancyListSkeleton />
       ) : isError && !data ? (
-        <StateMessage
-          tone="error"
-          icon={<Icon name="search" />}
+        <QueryErrorState
           title="Не вдалося завантажити збережені вакансії"
-          description="Перевірте з'єднання з інтернетом і спробуйте ще раз."
-          action={
-            <Button onClick={() => refetch()} isLoading={isRefetching}>
-              Спробувати ще раз
-            </Button>
-          }
+          onRetry={() => refetch()}
+          isRetrying={isRefetching}
         />
       ) : count === 0 && hasNextPage ? (
         // Переглянули не все: збережені можуть бути далі

@@ -1,4 +1,3 @@
-import { emptyFilters } from '@/lib/vacancyFilters'
 import { createFiltersSchema, toFormValues } from '@/lib/vacancyFiltersSchema'
 
 const valid = { q: '', city: '', salaryFrom: '', remote: false }
@@ -19,7 +18,8 @@ describe('createFiltersSchema', () => {
         remote: true,
       }),
     ).toEqual({ q: 'react', city: 2, salaryFrom: 20000, remote: true })
-    expect(createFiltersSchema().parse(valid)).toEqual(emptyFilters)
+    // Порожні поля не потрапляють у фільтри — той самий канонічний вигляд, що й з адреси
+    expect(createFiltersSchema().parse(valid)).toEqual({})
   })
 
   it.each([
@@ -36,6 +36,10 @@ describe('createFiltersSchema', () => {
     expect(errorsOf({ city: '99' }, [1, 2])).toEqual({ city: 'Оберіть місто зі списку' })
     expect(errorsOf({ city: '2' }, [1, 2])).toEqual({})
     expect(errorsOf({ city: '99' })).toEqual({}) // список ще вантажиться — перевірить API
+  })
+
+  it('toFormValues — порожні фільтри дають порожні поля', () => {
+    expect(toFormValues({})).toEqual({ q: '', city: '', salaryFrom: '', remote: false })
   })
 
   it('toFormValues — зворотне перетворення', () => {

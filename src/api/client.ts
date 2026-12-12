@@ -1,6 +1,7 @@
 import type { z } from 'zod'
 import { citiesSchema, errorBodySchema, vacanciesPageSchema, vacancySchema } from './schemas'
 import type { City, VacanciesPage, VacanciesQuery, Vacancy } from './types'
+import { toSearchParams } from './vacanciesQuery'
 
 type ApiErrorKind =
   /** Сервер відповів статусом 4xx/5xx. */
@@ -118,22 +119,8 @@ async function requestNoContent(path: string, init?: RequestInit): Promise<void>
   await send(path, init)
 }
 
-/** Збирає query string для GET /vacancies. Порожні й типові значення не передаються. */
-export function buildVacanciesSearch(query: VacanciesQuery): string {
-  const params = new URLSearchParams()
-  // API шукає за точним рядком: «  » дає 0 результатів, тож пробіли обрізаємо
-  const q = query.q?.trim()
-  if (q) params.set('q', q)
-  if (query.city !== undefined) params.set('city', String(query.city))
-  if (query.salaryFrom !== undefined) params.set('salaryFrom', String(query.salaryFrom))
-  // API розуміє лише `remote=1`; `remote=true` ігнорується
-  if (query.remote) params.set('remote', '1')
-  if (query.page !== undefined && query.page > 1) params.set('page', String(query.page))
-  return params.toString()
-}
-
 export function getVacancies(query: VacanciesQuery, signal?: AbortSignal): Promise<VacanciesPage> {
-  const search = buildVacanciesSearch(query)
+  const search = toSearchParams(query).toString()
   return request(`/vacancies${search ? `?${search}` : ''}`, vacanciesPageSchema, { signal })
 }
 

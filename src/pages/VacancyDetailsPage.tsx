@@ -2,7 +2,7 @@ import { useLocation, useParams } from 'react-router'
 import { ApiError } from '@/api/client'
 import { Icon } from '@/components/Icon'
 import { PageLayout } from '@/components/layout/PageLayout'
-import { BackLink, Button, ButtonLink, StateMessage } from '@/components/ui'
+import { BackLink, ButtonLink, QueryErrorState, StateMessage } from '@/components/ui'
 import { VacancyDetails } from '@/components/vacancy/VacancyDetails'
 import { VacancyDetailsSkeleton } from '@/components/vacancy/VacancyDetailsSkeleton'
 import { getBackLink } from '@/lib/backLink'
@@ -19,8 +19,8 @@ export function VacancyDetailsPage() {
   const location = useLocation()
   const id = parseId(params.id)
   const back = getBackLink(location.state)
-  // Хук викликається завжди (правила хуків); для некоректного id запит вимкнено (enabled)
-  const { data: vacancy, isPending, isError, error, refetch, isRefetching } = useVacancy(id ?? 0)
+  // null — некоректний id: запиту немає, одразу «не знайдено»
+  const { data: vacancy, isPending, isError, error, refetch, isRefetching } = useVacancy(id)
 
   const notFound = id === null || (error instanceof ApiError && error.isNotFound)
 
@@ -39,16 +39,10 @@ export function VacancyDetailsPage() {
       ) : vacancy ? (
         <VacancyDetails vacancy={vacancy} />
       ) : isError ? (
-        <StateMessage
-          tone="error"
-          icon={<Icon name="search" />}
+        <QueryErrorState
           title="Не вдалося завантажити вакансію"
-          description="Перевірте з'єднання з інтернетом і спробуйте ще раз."
-          action={
-            <Button onClick={() => refetch()} isLoading={isRefetching}>
-              Спробувати ще раз
-            </Button>
-          }
+          onRetry={() => refetch()}
+          isRetrying={isRefetching}
         />
       ) : isPending ? (
         <VacancyDetailsSkeleton />

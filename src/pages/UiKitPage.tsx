@@ -4,8 +4,7 @@
  * і видно відкат та модалку помилки.
  */
 import { useState, type ReactNode } from 'react'
-import { Icon } from '@/components/Icon'
-import { icons, type IconName } from '@/components/Icon/icons'
+import { Icon, icons, type IconName } from '@/components/Icon'
 import { PageLayout } from '@/components/layout/PageLayout'
 import { Loader } from '@/components/Loader'
 import {
@@ -36,39 +35,7 @@ import { VacancyCard } from '@/components/vacancy/VacancyCard'
 import { VacancyCardSkeleton } from '@/components/vacancy/VacancyCardSkeleton'
 import { ErrorModal, Modal, useErrorModal } from '@/modals'
 import { makeVacancy } from '@/mocks/fixtures'
-
-/** Кольори теми: класи записані повністю, щоб Tailwind їх згенерував. */
-const swatches: [name: string, className: string][] = [
-  ['page', 'bg-page'],
-  ['surface', 'bg-surface'],
-  ['surface-muted', 'bg-surface-muted'],
-  ['fg', 'bg-fg'],
-  ['fg-muted', 'bg-fg-muted'],
-  ['fg-subtle', 'bg-fg-subtle'],
-  ['link', 'bg-link'],
-  ['link-hover', 'bg-link-hover'],
-  ['border', 'bg-border'],
-  ['border-strong', 'bg-border-strong'],
-  ['divider', 'bg-divider'],
-  ['accent', 'bg-accent'],
-  ['accent-hover', 'bg-accent-hover'],
-  ['accent-active', 'bg-accent-active'],
-  ['accent-soft', 'bg-accent-soft'],
-  ['hot-bg', 'bg-hot-bg'],
-  ['hot-fg', 'bg-hot-fg'],
-  ['closed-bg', 'bg-closed-bg'],
-  ['closed-fg', 'bg-closed-fg'],
-  ['danger-bg', 'bg-danger-bg'],
-  ['danger-fg', 'bg-danger-fg'],
-  ['skeleton', 'bg-skeleton'],
-  ['overlay', 'bg-overlay'],
-  ['logo-1', 'bg-logo-1'],
-  ['logo-2', 'bg-logo-2'],
-  ['logo-3', 'bg-logo-3'],
-  ['logo-4', 'bg-logo-4'],
-  ['logo-5', 'bg-logo-5'],
-  ['logo-6', 'bg-logo-6'],
-]
+import { colorClasses } from '@/styles/tokens'
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -134,7 +101,7 @@ export default function UiKitPage() {
 
       <Block title="Кольори">
         <Grid>
-          {swatches.map(([name, className]) => (
+          {Object.entries(colorClasses).map(([name, className]) => (
             <div key={name}>
               <div className={`h-10 rounded-md border border-divider ${className}`} />
               <Text variant="meta" color="fg-subtle">

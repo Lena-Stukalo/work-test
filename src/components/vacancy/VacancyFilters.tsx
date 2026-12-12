@@ -4,7 +4,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form'
 import type { City } from '@/api/types'
 import { Icon } from '@/components/Icon'
 import { Button, Checkbox, Select, TextField } from '@/components/ui'
-import { MAX_QUERY_LENGTH, type VacancyFilters as Filters } from '@/lib/vacancyFilters'
+import { MAX_QUERY_LENGTH, type VacancyFilterValues } from '@/api/vacanciesQuery'
 import {
   createFiltersSchema,
   toFormValues,
@@ -15,8 +15,8 @@ type FieldName = keyof FiltersFormValues
 
 type VacancyFiltersProps = {
   /** Поточні фільтри з URL. Щоб підхопити зміну URL ззовні («Назад»), форму рендерять з key. */
-  initial: Filters
-  onSubmit: (filters: Filters) => void
+  initial: VacancyFilterValues
+  onSubmit: (filters: VacancyFilterValues) => void
   cities: City[] | undefined
   citiesLoading: boolean
   /** Пошук виконується: лоадер на «Знайти». */
@@ -50,7 +50,7 @@ export function VacancyFilters({
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<FiltersFormValues, unknown, Filters>({
+  } = useForm<FiltersFormValues, unknown, VacancyFilterValues>({
     resolver: zodResolver(schema),
     defaultValues: toFormValues(initial),
   })

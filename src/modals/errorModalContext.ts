@@ -7,15 +7,15 @@ export type ShowErrorOptions = {
   onRetry?: () => Promise<unknown>
 }
 
-type ModalContextValue = {
+type ErrorModalContextValue = {
   showError: (options: ShowErrorOptions) => void
 }
 
-export const ModalContext = createContext<ModalContextValue | null>(null)
+export const ErrorModalContext = createContext<ErrorModalContextValue | null>(null)
 
 /** `const { showError } = useErrorModal()` */
-export function useErrorModal(): ModalContextValue {
-  const context = useContext(ModalContext)
-  if (!context) throw new Error('useErrorModal() потребує <ModalProvider>')
+export function useErrorModal(): ErrorModalContextValue {
+  const context = useContext(ErrorModalContext)
+  if (!context) throw new Error('useErrorModal() потребує <ErrorModalProvider>')
   return context
 }

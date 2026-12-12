@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react'
-import { icons, type IconName } from './icons'
+import { icons, type IconName } from './registry'
 
 type IconProps = Omit<SVGProps<SVGSVGElement>, 'children'> & {
   name: IconName

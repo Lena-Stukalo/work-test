@@ -1,5 +1,5 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
-import type { FavoritesBatch } from '@/api/favorites'
+import type { FavoritesBatch } from '@/state/favoritesBatches'
 import type { Vacancy } from '@/api/types'
 import { favoritesQuery } from '@/state/queries'
 
@@ -14,11 +14,10 @@ export type FavoritesView = {
 
 /** Склеює порції в один список. Поза хуком: стабільна функція — select не перераховується даремно. */
 function selectFavorites(data: InfiniteData<FavoritesBatch>): FavoritesView {
-  // Між порціями список міг зсунутися (нова вакансія) — та сама вакансія двічі не показується
-  const seen = new Set<number>()
-  const favorites = data.pages
-    .flatMap((batch) => batch.favorites)
-    .filter((v) => !seen.has(v.id) && Boolean(seen.add(v.id)))
+  // Між порціями список міг зсунутися (нова вакансія): Map за id лишає кожну вакансію один раз
+  const favorites = [
+    ...new Map(data.pages.flatMap((batch) => batch.favorites).map((v) => [v.id, v])).values(),
+  ]
   return {
     favorites,
     scanned: data.pages.reduce((sum, batch) => sum + batch.scanned, 0),

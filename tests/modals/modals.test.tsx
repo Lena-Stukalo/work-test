@@ -1,9 +1,9 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { renderWithProviders } from '@tests/utils/render'
 import { ErrorModal } from '@/modals/ErrorModal'
-import { useErrorModal, type ShowErrorOptions } from '@/modals/modalContext'
+import { useErrorModal, type ShowErrorOptions } from '@/modals/errorModalContext'
 
 function Trigger(options: ShowErrorOptions) {
   const { showError } = useErrorModal()
@@ -43,7 +43,7 @@ describe('ErrorModal', () => {
   })
 })
 
-describe('ModalProvider / useErrorModal', () => {
+describe('ErrorModalProvider / useErrorModal', () => {
   it('показує лоадер під час повтору й закривається після успіху', async () => {
     let finish!: () => void
     const onRetry = vi.fn(() => new Promise<void>((resolve) => (finish = resolve)))
@@ -77,5 +77,43 @@ describe('ModalProvider / useErrorModal', () => {
 
     expect(await screen.findByRole('button', { name: 'Спробувати ще раз' })).toBeEnabled()
     expect(screen.getByRole('alertdialog')).toBeInTheDocument()
+  })
+
+  it('успіх повтору старої помилки не закриває нову, що прийшла під час повтору', async () => {
+    let finishA!: () => void
+    const retryA = () => new Promise<void>((resolve) => (finishA = resolve))
+
+    function TwoErrors() {
+      const { showError } = useErrorModal()
+      return (
+        <>
+          <button onClick={() => showError({ title: 'Помилка A', message: 'a', onRetry: retryA })}>
+            A
+          </button>
+          <button
+            onClick={() =>
+              showError({ title: 'Помилка B', message: 'b', onRetry: () => Promise.resolve() })
+            }
+          >
+            B
+          </button>
+        </>
+      )
+    }
+    renderWithProviders(<TwoErrors />)
+    const user = userEvent.setup()
+
+    await user.click(screen.getByRole('button', { name: 'A' }))
+    await user.click(screen.getByRole('button', { name: 'Спробувати ще раз' })) // повтор A триває
+    // Нова помилка B (кнопка під модалкою недоступна для кліку — викликаємо напряму)
+    act(() => screen.getByRole('button', { name: 'B', hidden: true }).click())
+
+    expect(screen.getByRole('alertdialog', { name: 'Помилка B' })).toBeInTheDocument()
+    // Лоадер належав повтору A — у B його немає
+    expect(screen.getByRole('button', { name: 'Спробувати ще раз' })).toBeEnabled()
+
+    finishA() // повтор A вдався
+    await new Promise((r) => setTimeout(r, 20))
+    expect(screen.getByRole('alertdialog', { name: 'Помилка B' })).toBeInTheDocument()
   })
 })

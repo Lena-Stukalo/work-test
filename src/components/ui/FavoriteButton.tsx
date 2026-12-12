@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { Icon } from '@/components/Icon'
+import { FavoriteIcon } from './FavoriteIcon'
 import { IconButton } from './IconButton'
 
 type FavoriteButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
@@ -16,10 +16,7 @@ export function FavoriteButton({ active, vacancyTitle, ...rest }: FavoriteButton
       aria-pressed={active}
       {...rest}
     >
-      <Icon
-        name={active ? 'heart-filled' : 'heart'}
-        className={active ? 'text-accent' : 'text-icon'}
-      />
+      <FavoriteIcon active={active} />
     </IconButton>
   )
 }

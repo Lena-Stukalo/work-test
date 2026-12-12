@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router'
 import type { Vacancy } from '@/api/types'
 import { VisuallyHidden } from '@/components/ui'
 import { VacancyCard } from './VacancyCard'
@@ -13,11 +14,14 @@ type VacancyListProps = {
 
 /** Список карток. Спільний для пошуку й збережених. */
 export function VacancyList({ vacancies, label }: VacancyListProps) {
+  // Адресу для «назад» з деталей беремо один раз на список, а не в кожній картці
+  const { pathname, search } = useLocation()
+  const from = pathname + search
   return (
     <ul aria-label={label} className={listClass}>
       {vacancies.map((vacancy) => (
         <li key={vacancy.id}>
-          <VacancyCard vacancy={vacancy} />
+          <VacancyCard vacancy={vacancy} from={from} />
         </li>
       ))}
     </ul>

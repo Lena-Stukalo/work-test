@@ -1,2 +1,2 @@
 export { Icon } from './Icon'
-export type { IconName } from './icons'
+export { icons, type IconName } from './registry'

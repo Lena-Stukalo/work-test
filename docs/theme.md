@@ -6,7 +6,8 @@
 | Файл                                            | Що всередині                                                                      |
 | ----------------------------------------------- | --------------------------------------------------------------------------------- |
 | [src/styles/index.css](../src/styles/index.css) | `@theme`: кольори, типографіка, радіуси, тіні, ширини, брейкпоінти + базові стилі |
-| [src/lib/cn.ts](../src/lib/cn.ts)               | `cn()` = clsx + tailwind-merge, налаштований на наші токени                       |
+| [src/styles/tokens.ts](../src/styles/tokens.ts) | Назви токенів і готові класи для TypeScript — єдиний список (Text, cn, UI kit)    |
+| [src/lib/cn.ts](../src/lib/cn.ts)               | `cn()` = clsx + tailwind-merge, налаштований на токени з `tokens.ts`              |
 | [src/lib/media.ts](../src/lib/media.ts)         | Ті самі брейкпоінти для JS (`useMediaQuery`)                                      |
 | [src/styles/logo.ts](../src/styles/logo.ts)     | `getLogoColorClass()`, `getLogoLetter()` для логотипів-літер                      |
 
@@ -16,16 +17,18 @@
    (`--color-*: initial` тощо), тож `bg-blue-500` чи `text-lg` просто не згенеруються. Потрібна нова
    роль — додай токен у `@theme`.
 2. **Класи пишемо повністю.** Tailwind шукає класи статично: `` `bg-logo-${n}` `` не працює, потрібна
-   мапа з готовими рядками (див. `logo.ts`, `textVariants`).
-3. **`cn()` замість конкатенації**, коли класи приходять ззовні: `cn('p-4', className)`. Новий
-   текстовий токен треба додати і в `@theme`, і в список у `cn.ts`, інакше tailwind-merge сплутає
-   `text-heading-xl` (розмір) з `text-fg` (колір) і викине один із них.
-4. **Варіанти компонентів — через `cva`** у [variants.ts](../src/components/ui/variants.ts), не в
+   мапа з готовими рядками (див. `tokens.ts`, `logo.ts`).
+3. **Новий токен — дві правки:** значення в `@theme` (index.css) і назва в `tokens.ts`. Звідти його
+   беруть `Text`/`Heading`, `cn()` і UI kit. Розсинхронізацію ловить
+   [tests/styles/tokens.test.ts](../tests/styles/tokens.test.ts): він звіряє `tokens.ts` з `@theme`.
+   Без запису в `tokens.ts` tailwind-merge сплутав би `text-heading-xl` (розмір) з `text-fg` (колір).
+4. **`cn()` замість конкатенації**, коли класи приходять ззовні: `cn('p-4', className)`.
+5. **Варіанти компонентів — через `cva`** у [variants.ts](../src/components/ui/variants.ts), не в
    файлі компонента (інакше ламається fast refresh).
-5. **Mobile-first:** базові класи — mobile (375), `md:` — від 768px, `lg:` — від 1024px.
-6. **`hover:` у Tailwind v4 спрацьовує лише на пристроях із курсором**, тож на тач-екранах hover-стан
+6. **Mobile-first:** базові класи — mobile (375), `md:` — від 768px, `lg:` — від 1024px.
+7. **`hover:` у Tailwind v4 спрацьовує лише на пристроях із курсором**, тож на тач-екранах hover-стан
    не «залипає».
-7. Класи сортує `prettier-plugin-tailwindcss` (`npm run format`).
+8. Класи сортує `prettier-plugin-tailwindcss` (`npm run format`).
 
 ## Кольори
 

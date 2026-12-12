@@ -1,8 +1,6 @@
 import type { Vacancy } from '@/api/types'
 import { Icon } from '@/components/Icon'
 import {
-  Badge,
-  BadgeGroup,
   CompanyLogo,
   Divider,
   FavoriteToggle,
@@ -14,6 +12,7 @@ import {
 } from '@/components/ui'
 import { formatDate, formatLocation, formatSalary, splitParagraphs } from '@/lib/format'
 import { useToggleFavorite } from '@/state'
+import { VacancyBadges } from './VacancyBadges'
 import { VacancyFact } from './VacancyFact'
 
 /**
@@ -41,20 +40,7 @@ export function VacancyDetails({ vacancy }: { vacancy: Vacancy }) {
             <Text variant="body-sm-plus" color="fg-muted" className="md:text-body-md">
               {company.name}
             </Text>
-            {(isHot || isClosed) && (
-              <BadgeGroup>
-                {isHot && (
-                  <Badge variant="hot" size="lg">
-                    Гаряча
-                  </Badge>
-                )}
-                {isClosed && (
-                  <Badge variant="closed" size="lg">
-                    Вакансію закрито
-                  </Badge>
-                )}
-              </BadgeGroup>
-            )}
+            <VacancyBadges isHot={isHot} isClosed={isClosed} size="lg" />
           </div>
         </div>
         <FavoriteToggle active={isFavorite} onClick={toggle} />

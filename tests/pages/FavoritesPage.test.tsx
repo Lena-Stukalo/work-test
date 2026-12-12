@@ -32,7 +32,7 @@ describe('FavoritesPage — поступове завантаження', () => 
 
     // Порція 1: сторінки 1–2
     await waitFor(() => expect(titles()).toEqual(['Вакансія 1001', 'Вакансія 1015']))
-    // Сторінку 1 клієнт запитує без `page` (див. buildVacanciesSearch)
+    // Сторінку 1 клієнт запитує без `page` (див. toSearchParams)
     expect(listRequests(calls).sort()).toEqual(['GET ', 'GET ?page=2'])
     expect(screen.getByText('Переглянуто 20 з 45 вакансій')).toBeInTheDocument()
     expect(screen.getByText('2 вакансії')).toBeInTheDocument()

@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { Icon } from '@/components/Icon'
 import { cn } from '@/lib/cn'
+import { FavoriteIcon } from './FavoriteIcon'
 
 type FavoriteToggleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   active: boolean
@@ -27,10 +27,7 @@ export function FavoriteToggle({
       )}
       {...rest}
     >
-      <Icon
-        name={active ? 'heart-filled' : 'heart'}
-        className={active ? 'text-accent' : 'text-icon'}
-      />
+      <FavoriteIcon active={active} />
       {active ? 'Збережено' : 'Зберегти'}
     </button>
   )

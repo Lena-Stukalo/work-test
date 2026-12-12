@@ -1,29 +1,28 @@
 import { act, waitFor } from '@testing-library/react'
+import { useQuery } from '@tanstack/react-query'
 import { ApiError } from '@/api/client'
-import { normalizeVacanciesQuery, vacanciesQuery } from '@/state/queries'
+import { citiesQuery, vacanciesQuery } from '@/state/queries'
 import type { VacanciesQuery } from '@/api/types'
 import { shouldRetryQuery } from '@/state/queryClient'
 import { makeVacancy } from '@/mocks/fixtures'
 import { mockVacanciesApi } from '@tests/utils/mockApi'
 import { createTestQueryClient, renderHookWithProviders } from '@tests/utils/render'
-import { useCities } from '@/state/hooks/useCities'
-import { useVacancies } from '@/state/hooks/useVacancies'
-import { useVacancy } from '@/state/hooks/useVacancy'
+import { useVacancies } from '@/state/useVacancies'
+import { useVacancy } from '@/state/useVacancy'
 
 const seed = (count: number) =>
   Array.from({ length: count }, (_, i) =>
     makeVacancy({ id: 1000 + i, title: `Вакансія ${1000 + i}` }),
   )
 
-describe('normalizeVacanciesQuery', () => {
-  it('однакові по суті запити мають однаковий ключ кешу', () => {
-    const a = vacanciesQuery({ q: '  react ', remote: false, page: 1 }).queryKey
-    const b = vacanciesQuery({ q: 'react' }).queryKey
-    expect(a).toEqual(b)
-    expect(normalizeVacanciesQuery({ q: ' ', city: 0, salaryFrom: 0 })).toEqual({
-      city: 0,
-      salaryFrom: 0,
-    })
+describe('vacanciesQuery', () => {
+  it('однакові по суті запити мають один ключ кешу', () => {
+    expect(vacanciesQuery({ q: '  react ', remote: false, page: 1 }).queryKey).toEqual(
+      vacanciesQuery({ q: 'react' }).queryKey,
+    )
+    expect(vacanciesQuery({ q: 'react', page: 2 }).queryKey).not.toEqual(
+      vacanciesQuery({ q: 'react' }).queryKey,
+    )
   })
 })
 
@@ -83,14 +82,14 @@ describe('useVacancy', () => {
   })
 })
 
-describe('useCities', () => {
+describe('citiesQuery', () => {
   it('завантажує міста один раз за сесію', async () => {
     const { calls } = mockVacanciesApi([])
     const queryClient = createTestQueryClient()
-    const first = renderHookWithProviders(() => useCities(), { queryClient })
+    const first = renderHookWithProviders(() => useQuery(citiesQuery), { queryClient })
     await waitFor(() => expect(first.result.current.data).toHaveLength(2))
 
-    const second = renderHookWithProviders(() => useCities(), { queryClient })
+    const second = renderHookWithProviders(() => useQuery(citiesQuery), { queryClient })
     expect(second.result.current.data).toHaveLength(2)
     expect(calls.filter((c) => c === 'GET /cities')).toHaveLength(1)
   })

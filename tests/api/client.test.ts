@@ -1,34 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import { API, server } from '@tests/utils/server'
-import {
-  addFavorite,
-  ApiError,
-  buildVacanciesSearch,
-  getCities,
-  getVacancies,
-  getVacancy,
-} from '@/api/client'
+import { addFavorite, ApiError, getCities, getVacancies, getVacancy } from '@/api/client'
 import { makeVacancy } from '@/mocks/fixtures'
-
-describe('buildVacanciesSearch', () => {
-  it('не передає порожні й типові значення', () => {
-    expect(buildVacanciesSearch({})).toBe('')
-    expect(buildVacanciesSearch({ q: '   ', remote: false, page: 1 })).toBe('')
-  })
-
-  it('обрізає пробіли в пошуку та кодує remote як 1', () => {
-    const search = new URLSearchParams(
-      buildVacanciesSearch({ q: '  розробник ', city: 2, salaryFrom: 0, remote: true, page: 3 }),
-    )
-    expect(Object.fromEntries(search)).toEqual({
-      q: 'розробник',
-      city: '2',
-      salaryFrom: '0',
-      remote: '1',
-      page: '3',
-    })
-  })
-})
 
 describe('request', () => {
   it('повертає сторінку вакансій', async () => {
