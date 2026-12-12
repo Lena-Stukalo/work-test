@@ -1,6 +1,7 @@
 import { usePrefetchQuery, useQuery } from '@tanstack/react-query'
-import { vacanciesQuery } from '@/state/queries'
+
 import type { VacanciesQuery } from '@/api/types'
+import { vacanciesQuery } from '@/state/queries'
 
 /**
  * Сторінка списку вакансій.

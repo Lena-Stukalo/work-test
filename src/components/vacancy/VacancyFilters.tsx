@@ -1,14 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMemo } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
+
 import type { City } from '@/api/types'
+import { MAX_QUERY_LENGTH, type VacancyFilterValues } from '@/api/vacanciesQuery'
 import { Icon } from '@/components/Icon'
 import { Button, Checkbox, Select, TextField } from '@/components/ui'
-import { MAX_QUERY_LENGTH, type VacancyFilterValues } from '@/api/vacanciesQuery'
 import {
   createFiltersSchema,
-  toFormValues,
   type FiltersFormValues,
+  toFormValues,
 } from '@/lib/vacancyFiltersSchema'
 
 type FieldName = keyof FiltersFormValues

@@ -1,6 +1,7 @@
 import type { InfiniteData, QueryClient } from '@tanstack/react-query'
-import type { FavoritesBatch } from '@/state/favoritesBatches'
+
 import type { VacanciesPage, Vacancy } from '@/api/types'
+import type { FavoritesBatch } from '@/state/favoritesBatches'
 import { vacancyKeys } from '@/state/queryKeys'
 
 type FavoritesData = InfiniteData<FavoritesBatch>

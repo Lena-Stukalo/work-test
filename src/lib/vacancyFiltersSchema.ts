@@ -1,4 +1,5 @@
 import { z } from 'zod'
+
 import {
   MAX_QUERY_LENGTH,
   MAX_SALARY_DIGITS,

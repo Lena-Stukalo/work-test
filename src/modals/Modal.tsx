@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { type ReactNode, useEffect, useId, useRef } from 'react'
+
 import { Heading } from '@/components/ui/Heading'
 import { Text } from '@/components/ui/Text'
 import { cn } from '@/lib/cn'
 
-export type ModalTone = 'neutral' | 'error'
+type ModalTone = 'neutral' | 'error'
 
 export type ModalProps = {
   open: boolean
@@ -41,7 +42,11 @@ export function Modal({
   useEffect(() => {
     const dialog = ref.current
     if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
+    if (open && !dialog.open) {
+      dialog.showModal()
+      // autoFocus від React спрацьовує ще до showModal(), коли dialog закритий, — фокусуємо самі
+      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+    }
     if (!open && dialog.open) dialog.close()
   }, [open])
 
@@ -51,7 +56,6 @@ export function Modal({
       role={alert ? 'alertdialog' : undefined}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      aria-modal="true"
       // Preflight обнуляє margin, а саме margin: auto центрує нативний dialog
       className="m-auto w-[calc(100%-2rem)] max-w-modal overflow-visible border-0 bg-transparent p-0 text-fg backdrop:bg-overlay open:animate-modal-in"
       // Esc: браузер закрив би dialog сам, але стан тримає React

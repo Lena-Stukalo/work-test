@@ -1,7 +1,8 @@
-import { http, HttpResponse } from 'msw'
 import { API, server } from '@tests/utils/server'
+import { http, HttpResponse } from 'msw'
+
 import { addFavorite, ApiError, getCities, getVacancies, getVacancy } from '@/api/client'
-import { makeVacancy } from '@/mocks/fixtures'
+import { makeVacancy } from '@/dev/fixtures'
 
 describe('request', () => {
   it('повертає сторінку вакансій', async () => {

@@ -1,5 +1,6 @@
 import { Icon } from '@/components/Icon'
 import { Button } from '@/components/ui/Button'
+
 import { Modal } from './Modal'
 
 export type ErrorModalProps = {
@@ -33,11 +34,11 @@ export function ErrorModal({
       actions={
         <>
           {onRetry && (
-            <Button onClick={onRetry} isLoading={isRetrying} autoFocus>
+            <Button onClick={onRetry} isLoading={isRetrying} data-autofocus>
               {isRetrying ? 'Повторюємо…' : 'Спробувати ще раз'}
             </Button>
           )}
-          <Button variant="secondary" onClick={onClose} autoFocus={!onRetry}>
+          <Button variant="secondary" onClick={onClose} data-autofocus={!onRetry || undefined}>
             Закрити
           </Button>
         </>

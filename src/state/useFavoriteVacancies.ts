@@ -1,9 +1,10 @@
-import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
-import type { FavoritesBatch } from '@/state/favoritesBatches'
+import { type InfiniteData, useInfiniteQuery } from '@tanstack/react-query'
+
 import type { Vacancy } from '@/api/types'
+import type { FavoritesBatch } from '@/state/favoritesBatches'
 import { favoritesQuery } from '@/state/queries'
 
-export type FavoritesView = {
+type FavoritesView = {
   /** Збережені з усіх завантажених порцій, без дублікатів. */
   favorites: Vacancy[]
   /** Скільки вакансій уже переглянуто. */

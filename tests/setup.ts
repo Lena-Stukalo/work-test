@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest'
+
 import { configure } from '@testing-library/react'
 import { server } from '@tests/utils/server'
 
@@ -12,6 +13,9 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
     this.dispatchEvent(new Event('close'))
   }
 }
+
+// jsdom не вміє прокручувати: мок, щоб не було «Not implemented» і щоб тести могли перевірити виклик
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 
 // Під паралельним прогоном усіх файлів jsdom повільніший: 1 с за замовчуванням не завжди вистачає
 configure({ asyncUtilTimeout: 3000 })

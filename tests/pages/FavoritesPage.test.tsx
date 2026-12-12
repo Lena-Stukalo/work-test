@@ -1,9 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { App } from '@/App'
-import { makeVacancy } from '@/mocks/fixtures'
 import { mockVacanciesApi } from '@tests/utils/mockApi'
 import { renderWithProviders } from '@tests/utils/render'
+
+import { App } from '@/App'
+import { makeVacancy } from '@/dev/fixtures'
 
 /**
  * 45 вакансій = 5 сторінок API по 10. Збережені розкладені по сторінках 1, 2, 3 і 5,

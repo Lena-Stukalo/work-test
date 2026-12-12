@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { renderWithProviders } from '@tests/utils/render'
+
 import { QueryErrorState } from '@/components/ui'
 import { VacancyBadges } from '@/components/vacancy/VacancyBadges'
-import { renderWithProviders } from '@tests/utils/render'
 
 describe('QueryErrorState', () => {
   it('оголошується як помилка й викликає повтор', async () => {

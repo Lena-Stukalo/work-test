@@ -1,6 +1,11 @@
 import { getPaginationRange } from '@/components/ui/paginationRange'
 
 describe('getPaginationRange', () => {
+  it('приклади з коментаря в paginationRange.ts', () => {
+    expect(getPaginationRange(1, 4)).toEqual([1, 2, 3, 4])
+    expect(getPaginationRange(5, 10)).toEqual([1, 'ellipsis-start', 4, 5, 6, 'ellipsis-end', 10])
+  })
+
   it('показує всі сторінки, якщо їх мало', () => {
     expect(getPaginationRange(1, 4)).toEqual([1, 2, 3, 4])
     expect(getPaginationRange(1, 7)).toEqual([1, 2, 3, 4, 5, 6, 7])

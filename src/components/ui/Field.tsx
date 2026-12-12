@@ -1,9 +1,11 @@
-import { useId, type ReactNode } from 'react'
+import { type ReactNode, useId } from 'react'
+
 import { cn } from '@/lib/cn'
+
 import { controlFrameClass } from './variants'
 
 /** Атрибути, які Field передає своєму контролу (input/select). */
-export type FieldControlProps = {
+type FieldControlProps = {
   id: string
   'aria-invalid': true | undefined
   'aria-describedby': string | undefined

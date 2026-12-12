@@ -3,8 +3,9 @@
  * Сердечка в картках тут шлють справжні запити з вигаданими id → API відповідає 404,
  * і видно відкат та модалку помилки.
  */
-import { useState, type ReactNode } from 'react'
-import { Icon, icons, type IconName } from '@/components/Icon'
+import { type ReactNode, useState } from 'react'
+
+import { Icon, type IconName, icons } from '@/components/Icon'
 import { PageLayout } from '@/components/layout/PageLayout'
 import { Loader } from '@/components/Loader'
 import {
@@ -28,13 +29,13 @@ import {
   TagList,
   Text,
   TextField,
-  textVariants,
   type TextVariant,
+  textVariants,
 } from '@/components/ui'
 import { VacancyCard } from '@/components/vacancy/VacancyCard'
 import { VacancyCardSkeleton } from '@/components/vacancy/VacancyCardSkeleton'
+import { makeVacancy } from '@/dev/fixtures'
 import { ErrorModal, Modal, useErrorModal } from '@/modals'
-import { makeVacancy } from '@/mocks/fixtures'
 import { colorClasses } from '@/styles/tokens'
 
 function Block({ title, children }: { title: string; children: ReactNode }) {

@@ -1,14 +1,14 @@
 import type { ElementType, HTMLAttributes } from 'react'
+
 import { cn } from '@/lib/cn'
-import { textColors, textVariants, type TextColor, type TextVariant } from './types'
+
+import { type TextColor, textColors, type TextVariant, textVariants } from './types'
 
 type TextProps = HTMLAttributes<HTMLElement> & {
   /** HTML-елемент. За замовчуванням `p`. */
   as?: ElementType
   variant?: TextVariant
   color?: TextColor
-  /** Обрізати одним рядком із «…». */
-  truncate?: boolean
   /** Для <time>. */
   dateTime?: string
 }
@@ -21,19 +21,12 @@ export function Text({
   as: Component = 'p',
   variant = 'body',
   color = 'fg',
-  truncate = false,
   className,
   ...rest
 }: TextProps) {
   return (
     <Component
-      className={cn(
-        'm-0',
-        textVariants[variant],
-        textColors[color],
-        truncate && 'truncate',
-        className,
-      )}
+      className={cn('m-0', textVariants[variant], textColors[color], className)}
       {...rest}
     />
   )

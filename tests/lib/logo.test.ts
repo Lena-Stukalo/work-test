@@ -1,4 +1,4 @@
-import { getLogoColorClass, getLogoLetter, logoColorClasses } from '@/styles/logo'
+import { getLogoColorClass, getLogoLetter, logoColorClasses } from '@/lib/logo'
 
 describe('getLogoColorClass', () => {
   it('повертає той самий клас для тієї самої компанії', () => {

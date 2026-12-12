@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import { mockVacanciesApi } from '@tests/utils/mockApi'
 import { renderWithProviders } from '@tests/utils/render'
+
 import { App } from '@/App'
 
 describe('App', () => {

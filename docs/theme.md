@@ -9,7 +9,7 @@
 | [src/styles/tokens.ts](../src/styles/tokens.ts) | Назви токенів і готові класи для TypeScript — єдиний список (Text, cn, UI kit)    |
 | [src/lib/cn.ts](../src/lib/cn.ts)               | `cn()` = clsx + tailwind-merge, налаштований на токени з `tokens.ts`              |
 | [src/lib/media.ts](../src/lib/media.ts)         | Ті самі брейкпоінти для JS (`useMediaQuery`)                                      |
-| [src/styles/logo.ts](../src/styles/logo.ts)     | `getLogoColorClass()`, `getLogoLetter()` для логотипів-літер                      |
+| [src/lib/logo.ts](../src/lib/logo.ts)           | `getLogoColorClass()`, `getLogoLetter()` для логотипів-літер                      |
 
 ## Правила
 

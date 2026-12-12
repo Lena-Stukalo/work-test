@@ -1,9 +1,10 @@
 import {
-  useQuery,
-  useQueryClient,
   type InfiniteData,
   type QueryClient,
+  useQuery,
+  useQueryClient,
 } from '@tanstack/react-query'
+
 import type { VacanciesPage } from '@/api/types'
 import type { FavoritesBatch } from '@/state/favoritesBatches'
 import { vacancyQuery } from '@/state/queries'

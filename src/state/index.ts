@@ -1,11 +1,11 @@
 /**
  * Стан застосунку: серверні дані через TanStack Query (див. docs/state.md).
- * Компоненти й сторінки імпортують звідси: `import { useVacancies } from '@/state'`.
+ * Сторінки й компоненти імпортують звідси: `import { useVacancies } from '@/state'`.
+ * Лише те, чим вони реально користуються; решта (ключі, queryOptions, QueryClient) —
+ * внутрішні модулі state/, їх імпортують напряму.
  */
-export { createQueryClient, shouldRetryQuery } from './queryClient'
-export { cityKeys, vacancyKeys } from './queryKeys'
-export { citiesQuery, favoritesQuery, vacanciesQuery, vacancyQuery } from './queries'
-export { useFavoriteVacancies, type FavoritesView } from './useFavoriteVacancies'
+export { citiesQuery } from './queries'
+export { useFavoriteVacancies } from './useFavoriteVacancies'
 export { useToggleFavorite } from './useToggleFavorite'
 export { useVacancies } from './useVacancies'
 export { useVacancy } from './useVacancy'

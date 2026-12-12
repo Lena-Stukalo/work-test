@@ -1,6 +1,8 @@
 import { useLocation } from 'react-router'
+
 import type { Vacancy } from '@/api/types'
 import { VisuallyHidden } from '@/components/ui'
+
 import { VacancyCard } from './VacancyCard'
 import { VacancyCardSkeleton } from './VacancyCardSkeleton'
 

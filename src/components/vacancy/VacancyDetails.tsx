@@ -12,6 +12,7 @@ import {
 } from '@/components/ui'
 import { formatDate, formatLocation, formatSalary, splitParagraphs } from '@/lib/format'
 import { useToggleFavorite } from '@/state'
+
 import { VacancyBadges } from './VacancyBadges'
 import { VacancyFact } from './VacancyFact'
 

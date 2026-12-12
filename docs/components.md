@@ -11,6 +11,7 @@ src/
 │   ├── ui/           базові: кнопки, поля, текст, бейджі, пагінація… (import з '@/components/ui')
 │   ├── layout/       PageLayout, PageHeader
 │   ├── Loader/       спінер завантаження
+│   ├── ErrorBoundary.tsx  «Щось пішло не так» замість білого екрана
 │   ├── Icon/         іконки з макета (icons.ts, згенеровано) + власні в тому ж стилі (extraIcons.ts)
 │   ├── vacancy/      VacancyCard, VacancyList, скелетони
 │   └── favorites/    FavoritesLink
@@ -26,7 +27,7 @@ src/
 ├── lib/              cn, форматери, errors, media, searchParams
 ├── styles/           index.css (тема Tailwind), logo.ts
 ├── app/              провайдери, DevTools
-└── mocks/            фікстури вакансій (тести й кітчен-синк /__ui)
+└── dev/              фікстури вакансій для тестів і кітчен-синку /__ui (не продакшн-код)
 ```
 
 ### Тести (`tests/`)
@@ -54,8 +55,8 @@ tests/
 | Компонент             | Що це в макеті                                                                              | Основні пропси                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `Heading`             | заголовки сторінок і блоків                                                                 | `level` (h1–h4, семантика), `variant` (вигляд), `color`, `className`                           |
-| `Text`                | будь-який текст                                                                             | `variant` (`body-sm`, `emphasis` …), `color` (`fg-muted` …), `as`, `truncate`                  |
-| `Button`              | «Знайти»                                                                                    | `variant`: `primary` \| `secondary`, `fullWidth`, `iconStart`, `isLoading`                     |
+| `Text`                | будь-який текст                                                                             | `variant` (`body-sm`, `emphasis` …), `color` (`fg-muted` …), `as`                              |
+| `Button`              | «Знайти»                                                                                    | `variant`: `primary` \| `secondary`, `iconStart`, `isLoading`                                  |
 | `ButtonLink`          | кнопка-посилання                                                                            | як `Button` + пропси `Link`                                                                    |
 | `IconButton`          | квадрат 44×44 з іконкою                                                                     | `label` (обов'язковий aria-label)                                                              |
 | `FavoriteButton`      | сердечко в картці                                                                           | `active`, `vacancyTitle` (для aria-label)                                                      |

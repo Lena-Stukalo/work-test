@@ -1,7 +1,8 @@
-import { render, renderHook, type RenderOptions } from '@testing-library/react'
 import type { QueryClient } from '@tanstack/react-query'
+import { render, renderHook, type RenderOptions } from '@testing-library/react'
 import type { ReactElement, ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
+
 import { AppProviders } from '@/app/AppProviders'
 import { createQueryClient } from '@/state/queryClient'
 

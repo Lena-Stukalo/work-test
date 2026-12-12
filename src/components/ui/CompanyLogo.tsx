@@ -1,6 +1,7 @@
 import { useState } from 'react'
+
 import { cn } from '@/lib/cn'
-import { getLogoColorClass, getLogoLetter } from '@/styles/logo'
+import { getLogoColorClass, getLogoLetter } from '@/lib/logo'
 
 type LogoSize = 'card' | 'details'
 

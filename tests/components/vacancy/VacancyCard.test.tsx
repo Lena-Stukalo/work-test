@@ -1,7 +1,8 @@
 import { screen } from '@testing-library/react'
-import { makeVacancy } from '@/mocks/fixtures'
 import { renderWithProviders } from '@tests/utils/render'
+
 import { VacancyCard } from '@/components/vacancy/VacancyCard'
+import { makeVacancy } from '@/dev/fixtures'
 
 describe('VacancyCard', () => {
   it('показує дані вакансії та посилання на деталі', () => {

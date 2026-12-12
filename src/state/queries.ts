@@ -4,15 +4,17 @@ import {
   queryOptions,
   skipToken,
 } from '@tanstack/react-query'
+
 import { getCities, getVacancies, getVacancy } from '@/api/client'
+import type { VacanciesQuery } from '@/api/types'
+import { toSearchParams } from '@/api/vacanciesQuery'
 import {
   fetchFavoritesBatch,
   firstFavoritesRange,
   nextFavoritesRange,
 } from '@/state/favoritesBatches'
+
 import { cityKeys, vacancyKeys } from './queryKeys'
-import type { VacanciesQuery } from '@/api/types'
-import { toSearchParams } from '@/api/vacanciesQuery'
 
 /**
  * Опис кожного запиту в одному місці (queryOptions). Їх використовують хуки (useQuery),

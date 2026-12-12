@@ -1,7 +1,8 @@
 import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { Icon } from '@/components/Icon'
 import { renderWithProviders } from '@tests/utils/render'
+
+import { Icon } from '@/components/Icon'
 import { Checkbox } from '@/components/ui/Checkbox'
 import { CompanyLogo } from '@/components/ui/CompanyLogo'
 import { FavoriteButton } from '@/components/ui/FavoriteButton'

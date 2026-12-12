@@ -1,5 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
+
 import { cn } from '@/lib/cn'
+
 import { FavoriteIcon } from './FavoriteIcon'
 
 type FavoriteToggleProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {

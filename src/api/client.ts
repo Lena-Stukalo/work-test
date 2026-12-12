@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+
 import { citiesSchema, errorBodySchema, vacanciesPageSchema, vacancySchema } from './schemas'
 import type { City, VacanciesPage, VacanciesQuery, Vacancy } from './types'
 import { toSearchParams } from './vacanciesQuery'
@@ -47,7 +48,7 @@ export class ApiError extends Error {
   }
 }
 
-function getBaseUrl(): string {
+export function getBaseUrl(): string {
   const url = import.meta.env.VITE_API_BASE_URL
   if (!url) {
     throw new Error('Не задано VITE_API_BASE_URL. Див. .env.example та README.')

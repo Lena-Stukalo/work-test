@@ -1,8 +1,9 @@
-import { delay, http, HttpResponse } from 'msw'
-import type { Vacancy } from '@/api/types'
 import { API, server } from '@tests/utils/server'
+import { delay, http, HttpResponse } from 'msw'
 
-export const MOCK_CITIES = [
+import type { Vacancy } from '@/api/types'
+
+const MOCK_CITIES = [
   { id: 1, name: 'Київ' },
   { id: 2, name: 'Львів' },
 ]

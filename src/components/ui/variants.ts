@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+
 import { cn } from '@/lib/cn'
 
 /*
@@ -21,12 +22,8 @@ export const buttonVariants = cva(
         secondary:
           'border-border bg-surface text-fg hover:text-fg hover:not-disabled:border-border-strong',
       },
-      fullWidth: {
-        true: 'w-full',
-        false: 'w-auto',
-      },
     },
-    defaultVariants: { variant: 'primary', fullWidth: false },
+    defaultVariants: { variant: 'primary' },
   },
 )
 

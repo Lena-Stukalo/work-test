@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import type { Vacancy } from '@/api/types'
 import { Icon } from '@/components/Icon'
 import { CompanyLogo, FavoriteButton, Surface, Tag, TagList, Text } from '@/components/ui'
@@ -6,6 +7,7 @@ import type { FromState } from '@/lib/backLink'
 import { cn } from '@/lib/cn'
 import { formatLocation, formatRelativeDate, formatSalary } from '@/lib/format'
 import { useToggleFavorite } from '@/state'
+
 import { VacancyBadges } from './VacancyBadges'
 
 /*
@@ -23,17 +25,14 @@ type VacancyCardProps = {
   vacancy: Vacancy
   /** Адреса, куди поверне «назад» з деталей (поточна сторінка списку з фільтрами). */
   from?: string
-  /** Рівень заголовка в структурі сторінки (під h1 сторінки — h2). */
-  headingLevel?: 2 | 3
 }
 
-export function VacancyCard({ vacancy, from, headingLevel = 2 }: VacancyCardProps) {
+export function VacancyCard({ vacancy, from }: VacancyCardProps) {
   const { isFavorite, toggle } = useToggleFavorite(vacancy)
   const { id, title, company, city, remote, salary, tags, publishedAt, isHot, isClosed } = vacancy
   const location = formatLocation(city, remote)
   const salaryText = formatSalary(salary)
   const hasDetails = isHot || isClosed || location || salaryText || tags.length > 0
-  const TitleTag = `h${headingLevel}` as const
 
   return (
     <Surface
@@ -51,7 +50,7 @@ export function VacancyCard({ vacancy, from, headingLevel = 2 }: VacancyCardProp
       {/* Заголовок: назва (+ бейджі на desktop) і компанія */}
       <div className="col-start-2 row-start-1 flex min-w-0 flex-col gap-0.5">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <TitleTag className="m-0 text-title-md wrap-anywhere md:text-title-lg">
+          <h2 className="m-0 text-title-md wrap-anywhere md:text-title-lg">
             <Link
               to={`/vacancies/${id}`}
               state={from ? ({ from } satisfies FromState) : undefined}
@@ -65,7 +64,7 @@ export function VacancyCard({ vacancy, from, headingLevel = 2 }: VacancyCardProp
             >
               {title}
             </Link>
-          </TitleTag>
+          </h2>
           <VacancyBadges isHot={isHot} isClosed={isClosed} className="hidden md:flex" />
         </div>
         <Text variant="body-sm" color="fg-muted">

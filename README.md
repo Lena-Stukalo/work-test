@@ -26,16 +26,18 @@
    npm run dev        # http://localhost:5173
    ```
 
-| Команда                                                 | Що робить                                   |
-| ------------------------------------------------------- | ------------------------------------------- |
-| `npm run dev`                                           | dev-сервер Vite                             |
-| `npm run build`                                         | перевірка типів + продакшн-збірка в `dist/` |
-| `npm run preview`                                       | локальний перегляд продакшн-збірки          |
-| `npm test` / `npm run test:watch`                       | тести (Vitest + Testing Library + MSW)      |
-| `npm run lint` / `npm run typecheck` / `npm run format` | ESLint / TypeScript / Prettier              |
+| Команда                                   | Що робить                                      |
+| ----------------------------------------- | ---------------------------------------------- |
+| `npm run dev`                             | dev-сервер Vite                                |
+| `npm run build`                           | перевірка типів + продакшн-збірка в `dist/`    |
+| `npm run preview`                         | локальний перегляд продакшн-збірки             |
+| `npm test` / `npm run test:watch`         | тести (Vitest + Testing Library + MSW)         |
+| `npm run lint` / `npm run typecheck`      | ESLint (зокрема порядок імпортів) / TypeScript |
+| `npm run format` / `npm run format:check` | Prettier: виправити / перевірити               |
 
 Тести не ходять у справжній API: запити перехоплює MSW, змінна оточення для тестів задана в
-`vite.config.ts`.
+`vite.config.ts`. Ті самі перевірки (lint, typecheck, format, тести, збірка) запускає GitHub Actions
+на кожен push і pull request (`.github/workflows/ci.yml`).
 
 У dev-режимі є кітчен-синк базових компонентів: **http://localhost:5173/__ui** (у продакшн-збірку
 не потрапляє) і панель React Query DevTools.
@@ -109,14 +111,18 @@ React Hook Form + zod, Vitest + Testing Library + MSW.
 ```
 src/
 ├── pages/        сторінки (маршрути)
-├── components/   UI-кіт (ui/), лейаут, лоадер, іконки, картка й форма вакансій
+├── components/   UI-кіт (ui/), лейаут, лоадер, іконки, ErrorBoundary, картка й форма вакансій
 ├── modals/       базова модалка, модалка помилки, провайдер
 ├── state/        TanStack Query: ключі, queryOptions, хуки, optimistic update
-├── api/          HTTP-клієнт, zod-схеми відповідей, типи
-├── lib/          форматери, фільтри й валідація, утиліти
-└── styles/       тема Tailwind (@theme)
+├── api/          HTTP-клієнт, zod-схеми відповідей, типи, формат параметрів списку
+├── hooks/        UI-хуки: медіазапити, прокрутка вгору при навігації
+├── lib/          форматери, фільтри й валідація, логотипи-літери, утиліти
+├── app/          провайдери й React Query DevTools
+├── dev/          фікстури для тестів і кітчен-синку /__ui
+└── styles/       тема Tailwind (@theme) і список токенів
 tests/            тести (структура повторює src/) і хелпери MSW
 docs/             рішення, тема, API, текст завдання
+.github/          CI: lint, typecheck, format, тести, збірка
 ```
 
 Макет (`design.fig`) у репозиторій не додано: це файл компанії, усі значення з нього перенесено в

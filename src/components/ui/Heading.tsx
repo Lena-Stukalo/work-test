@@ -1,6 +1,8 @@
 import type { HTMLAttributes } from 'react'
+
 import { cn } from '@/lib/cn'
-import { textColors, textVariants, type TextColor, type TextVariant } from './types'
+
+import { type TextColor, textColors, type TextVariant, textVariants } from './types'
 
 type HeadingLevel = 1 | 2 | 3 | 4
 

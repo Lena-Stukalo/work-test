@@ -81,4 +81,3 @@ export const radiusTokens = ['sm', 'md', 'lg', 'xl', '2xl', 'pill'] as const
 export const shadowTokens = ['overlay'] as const
 
 export type TextVariant = keyof typeof textClasses
-export type ColorToken = keyof typeof colorClasses

@@ -1,8 +1,10 @@
 import { Link } from 'react-router'
+
 import { Icon } from '@/components/Icon'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/cn'
 import { media } from '@/lib/media'
+
 import { getPaginationRange } from './paginationRange'
 
 type PaginationProps = {

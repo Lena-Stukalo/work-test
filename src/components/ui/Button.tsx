@@ -1,8 +1,10 @@
+import type { VariantProps } from 'class-variance-authority'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
-import type { VariantProps } from 'class-variance-authority'
+
 import { Loader } from '@/components/Loader'
 import { cn } from '@/lib/cn'
+
 import { buttonVariants } from './variants'
 
 type CommonProps = VariantProps<typeof buttonVariants> & {
@@ -18,7 +20,6 @@ type ButtonProps = CommonProps &
 
 export function Button({
   variant,
-  fullWidth,
   iconStart,
   children,
   type = 'button',
@@ -32,7 +33,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
-      className={cn(buttonVariants({ variant, fullWidth }), className)}
+      className={cn(buttonVariants({ variant }), className)}
       {...rest}
     >
       {isLoading ? <Loader size="sm" /> : iconStart}
@@ -44,16 +45,9 @@ export function Button({
 type ButtonLinkProps = CommonProps & LinkProps
 
 /** Посилання, що виглядає як кнопка: «Перейти до вакансій». */
-export function ButtonLink({
-  variant,
-  fullWidth,
-  iconStart,
-  children,
-  className,
-  ...rest
-}: ButtonLinkProps) {
+export function ButtonLink({ variant, iconStart, children, className, ...rest }: ButtonLinkProps) {
   return (
-    <Link className={cn(buttonVariants({ variant, fullWidth }), className)} {...rest}>
+    <Link className={cn(buttonVariants({ variant }), className)} {...rest}>
       {iconStart}
       {children}
     </Link>

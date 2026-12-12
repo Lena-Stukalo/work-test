@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Navigate, useLocation, useSearchParams } from 'react-router'
+
 import { ApiError } from '@/api/client'
 import type { VacanciesPage as VacanciesPageData } from '@/api/types'
 import {
@@ -8,8 +9,8 @@ import {
   toSearchParams,
   type VacancyFilterValues,
 } from '@/api/vacanciesQuery'
-import { Icon } from '@/components/Icon'
 import { FavoritesLink } from '@/components/favorites/FavoritesLink'
+import { Icon } from '@/components/Icon'
 import { PageHeader, PageLayout } from '@/components/layout/PageLayout'
 import {
   Button,
@@ -18,6 +19,7 @@ import {
   QueryErrorState,
   Skeleton,
   StateMessage,
+  VisuallyHidden,
 } from '@/components/ui'
 import { VacancyFilters } from '@/components/vacancy/VacancyFilters'
 import { VacancyList, VacancyListSkeleton } from '@/components/vacancy/VacancyList'
@@ -98,9 +100,14 @@ export function VacanciesPage() {
 function VacanciesTitle({ total, isPending }: { total?: number; isPending: boolean }) {
   if (total !== undefined) {
     return (
-      <Heading level={1} aria-live="polite">
-        Знайдено {total} {pluralize(total, ['вакансію', 'вакансії', 'вакансій'])}
-      </Heading>
+      <>
+        <Heading level={1}>
+          Знайдено {total} {pluralize(total, ['вакансію', 'вакансії', 'вакансій'])}
+        </Heading>
+        {/* Окремий статус для скрінрідера: заголовок не live-регіон, а про новий результат пошуку
+            варто повідомити */}
+        <VisuallyHidden role="status">Оновлено результати: {total}</VisuallyHidden>
+      </>
     )
   }
   if (isPending) {

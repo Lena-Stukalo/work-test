@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+
 import type { citySchema, vacanciesPageSchema, vacancySchema } from './schemas'
 
 // Типи відповідей виводяться зі схем (api/schemas.ts): тип і перевірка завжди збігаються

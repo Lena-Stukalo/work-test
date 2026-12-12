@@ -1,8 +1,10 @@
-import { QueryClientProvider, type QueryClient } from '@tanstack/react-query'
-import { useState, type ReactNode } from 'react'
+import { type QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { type ReactNode, useState } from 'react'
+
 import { ErrorModalProvider } from '@/modals'
-import { QueryDevtools } from './QueryDevtools'
 import { createQueryClient } from '@/state/queryClient'
+
+import { QueryDevtools } from './QueryDevtools'
 
 type AppProvidersProps = {
   children: ReactNode

@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
+
 import { cn } from '@/lib/cn'
 
 /** ComponentProps включає `ref` (React 19): працює з `register()` з React Hook Form. */

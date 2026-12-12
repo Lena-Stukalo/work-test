@@ -1,9 +1,10 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
 import { renderWithProviders } from '@tests/utils/render'
+import { useState } from 'react'
+
 import { ErrorModal } from '@/modals/ErrorModal'
-import { useErrorModal, type ShowErrorOptions } from '@/modals/errorModalContext'
+import { type ShowErrorOptions, useErrorModal } from '@/modals/errorModalContext'
 
 function Trigger(options: ShowErrorOptions) {
   const { showError } = useErrorModal()

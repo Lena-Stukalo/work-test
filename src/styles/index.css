@@ -62,7 +62,7 @@
   --color-skeleton: #e5e7eb;
   --color-overlay: rgb(31 44 71 / 0.5);
 
-  /* Фони логотипів-літер у порядку з макета (див. src/styles/logo.ts) */
+  /* Фони логотипів-літер у порядку з макета (див. src/lib/logo.ts) */
   --color-logo-1: #0074ad;
   --color-logo-2: #2e7d32;
   --color-logo-3: #7b1fa2;

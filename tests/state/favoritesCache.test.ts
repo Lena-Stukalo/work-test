@@ -1,11 +1,12 @@
 import type { InfiniteData } from '@tanstack/react-query'
-import type { FavoritesBatch } from '@/state/favoritesBatches'
+import { createTestQueryClient } from '@tests/utils/render'
+
 import type { VacanciesPage, Vacancy } from '@/api/types'
-import { makeVacancy } from '@/mocks/fixtures'
+import { makeVacancy } from '@/dev/fixtures'
+import type { FavoritesBatch } from '@/state/favoritesBatches'
 import { applyFavoriteToCache } from '@/state/favoritesCache'
 import { vacanciesQuery, vacancyQuery } from '@/state/queries'
 import { vacancyKeys } from '@/state/queryKeys'
-import { createTestQueryClient } from '@tests/utils/render'
 
 const a = makeVacancy({ id: 1, title: 'A', isFavorite: true })
 const b = makeVacancy({ id: 2, title: 'B', isFavorite: true })

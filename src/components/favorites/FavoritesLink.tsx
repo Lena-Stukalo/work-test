@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import { Icon } from '@/components/Icon'
 
 /** Посилання «♡ Збережені вакансії» для шапки сторінки списку. */

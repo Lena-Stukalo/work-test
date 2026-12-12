@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+
 import { addFavorite, removeFavorite } from '@/api/client'
-import { applyFavoriteToCache } from '@/state/favoritesCache'
-import { vacancyKeys } from '@/state/queryKeys'
 import type { Vacancy } from '@/api/types'
 import { describeError } from '@/lib/errors'
 import { useErrorModal } from '@/modals'
+import { applyFavoriteToCache } from '@/state/favoritesCache'
+import { vacancyKeys } from '@/state/queryKeys'
 
 const favoriteMutationKey = ['favorite'] as const
 
@@ -26,6 +27,8 @@ export function useToggleFavorite(vacancy: Vacancy) {
 
   const mutation = useMutation<void, Error, Variables, Context>({
     mutationKey: favoriteMutationKey,
+    // Мутації не повторюються автоматично (retry за замовчуванням 0) — і так і треба:
+    // збереження не повторюємо мовчки, помилку показує модалка з кнопкою «Спробувати ще раз»
     scope: { id: `favorite-${vacancy.id}` },
     mutationFn: ({ vacancy: v, isFavorite }) =>
       isFavorite ? addFavorite(v.id) : removeFavorite(v.id),

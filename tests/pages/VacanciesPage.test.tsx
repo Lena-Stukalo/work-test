@@ -1,9 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { App } from '@/App'
-import { makeVacancy } from '@/mocks/fixtures'
 import { mockVacanciesApi } from '@tests/utils/mockApi'
 import { renderWithProviders } from '@tests/utils/render'
+
+import { App } from '@/App'
+import { makeVacancy } from '@/dev/fixtures'
 
 const seed = (count: number) =>
   Array.from({ length: count }, (_, i) =>

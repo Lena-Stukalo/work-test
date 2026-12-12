@@ -2,7 +2,7 @@ import { getVacancies } from '@/api/client'
 import type { Vacancy } from '@/api/types'
 
 /** Скільки сторінок API (по 10 вакансій) переглядає одна порція «Завантажити більше». */
-export const FAVORITES_PAGES_PER_BATCH = 2
+const FAVORITES_PAGES_PER_BATCH = 2
 
 /** Діапазон сторінок API для однієї порції (включно). */
 export type FavoritesPageRange = { from: number; to: number }
