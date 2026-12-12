@@ -1,0 +1,3 @@
+# SPA-fallback для Netlify і Cloudflare Pages: будь-який шлях (/vacancies/5, /favorites)
+# віддає index.html, далі маршрут обробляє React Router. Наявні файли віддаються як є.
+/*    /index.html    200
