@@ -1,0 +1,216 @@
+/*
+ * Тема застосунку для Tailwind v4. Джерело — design.fig, опис — docs/theme.md.
+ *
+ * Стандартні палітра, розміри тексту, радіуси й тіні Tailwind скинуті (`initial`):
+ * у класах доступні лише значення з макета. Шкала відступів — стандартна (крок 4px),
+ * вона збігається зі шкалою макета: p-4 = 16px, gap-2.5 = 10px.
+ *
+ * «(не з макета)» — значення, яких у макеті немає (hover, focus, помилка тощо).
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* ── Брейкпоінти: mobile-first, як у макеті (375 → 1280) ── */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem; /* 768px: картки й деталі в desktop-розкладці */
+  --breakpoint-lg: 64rem; /* 1024px: фільтри в один рядок */
+
+  /* ── Кольори ── */
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Поверхні */
+  --color-page: #f3f5f7; /* фон сторінки */
+  --color-surface: #ffffff; /* картки, поля */
+  --color-surface-muted: #f3f5f7; /* теги, hover іконкових кнопок */
+
+  /* Текст (fg = foreground) */
+  --color-fg: #1f2c47;
+  --color-fg-muted: #6b7280; /* компанія, плейсхолдер, підписи, закрита вакансія */
+  --color-fg-subtle: #6e7283; /* дата */
+  --color-fg-on-accent: #ffffff;
+
+  /* Посилання */
+  --color-link: #0074ad;
+  --color-link-hover: #005a87; /* (не з макета) */
+
+  /* Межі */
+  --color-border: #adb8cc;
+  --color-border-strong: #1f2c47; /* активна сторінка пагінації */
+  --color-divider: #e5e7eb;
+
+  /* Акцент: «Знайти», сердечко, «Збережено» */
+  --color-accent: #d81b60;
+  --color-accent-hover: #c2185b; /* (не з макета) */
+  --color-accent-active: #ad1457; /* (не з макета) */
+  --color-accent-soft: #fde7ef;
+
+  /* Іконки */
+  --color-icon: #1f2c47;
+  --color-icon-muted: #6b7280; /* лупа в пошуку */
+
+  /* Статуси */
+  --color-hot-bg: #ffe8e0;
+  --color-hot-fg: #b03000;
+  --color-closed-bg: #e5e7eb;
+  --color-closed-fg: #4b5563;
+  --color-danger-bg: #fef3f2; /* (не з макета) */
+  --color-danger-fg: #b42318; /* (не з макета) */
+
+  /* Службові (не з макета) */
+  --color-focus: #0074ad;
+  --color-skeleton: #e5e7eb;
+  --color-overlay: rgb(31 44 71 / 0.5);
+
+  /* Фони логотипів-літер у порядку з макета (див. src/styles/logo.ts) */
+  --color-logo-1: #0074ad;
+  --color-logo-2: #2e7d32;
+  --color-logo-3: #7b1fa2;
+  --color-logo-4: #ad1457;
+  --color-logo-5: #c2410c;
+  --color-logo-6: #00796b;
+
+  /* ── Шрифт ── */
+  --font-*: initial;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* ── Типографіка: text-<назва> задає розмір, висоту рядка й насиченість ── */
+  --text-*: initial;
+  --text-heading-xl: 28px; /* «Знайдено N вакансій», назва на деталях (desktop) */
+  --text-heading-xl--line-height: 34px;
+  --text-heading-xl--font-weight: 600;
+  --text-heading-lg: 22px; /* назва на деталях (mobile) */
+  --text-heading-lg--line-height: 28px;
+  --text-heading-lg--font-weight: 600;
+  --text-heading-md: 20px; /* «Опис вакансії» */
+  --text-heading-md--line-height: 28px;
+  --text-heading-md--font-weight: 600;
+  --text-title-lg: 18px; /* назва в картці (desktop) */
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px; /* назва в картці (mobile) */
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px; /* абзаци опису */
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--font-weight: 400;
+  --text-body: 16px; /* поля, чекбокс, пагінація */
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body-md: 16px; /* компанія на деталях (desktop) */
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm-plus: 15px; /* компанія на деталях (mobile) */
+  --text-body-sm-plus--line-height: 22px;
+  --text-body-sm-plus--font-weight: 400;
+  --text-body-sm: 14px; /* компанія, локація, теги */
+  --text-body-sm--line-height: 22px;
+  --text-body-sm--font-weight: 400;
+  --text-label: 16px; /* кнопка «Знайти» */
+  --text-label--line-height: 24px;
+  --text-label--font-weight: 600;
+  --text-label-sm: 15px; /* «Зберегти», «До списку вакансій» */
+  --text-label-sm--line-height: 24px;
+  --text-label-sm--font-weight: 600;
+  --text-emphasis: 15px; /* зарплата, значення фактів */
+  --text-emphasis--line-height: 22px;
+  --text-emphasis--font-weight: 600;
+  --text-caption: 13px; /* «Місто», «Зарплата», «Опубліковано» */
+  --text-caption--line-height: 18px;
+  --text-caption--font-weight: 400;
+  --text-badge: 13px; /* бейджі в картці */
+  --text-badge--line-height: 16px;
+  --text-badge--font-weight: 400;
+  --text-badge-lg: 13px; /* бейдж на деталях */
+  --text-badge-lg--line-height: 20px;
+  --text-badge-lg--font-weight: 400;
+  --text-meta: 12px; /* «2 години тому» */
+  --text-meta--line-height: 16px;
+  --text-meta--font-weight: 400;
+  /* Літера логотипа-заглушки: картка mobile / desktop, деталі mobile / desktop */
+  --text-logo-sm: 20px;
+  --text-logo-sm--line-height: 26px;
+  --text-logo-sm--font-weight: 600;
+  --text-logo-md: 22px;
+  --text-logo-md--line-height: 26px;
+  --text-logo-md--font-weight: 600;
+  --text-logo-lg: 24px;
+  --text-logo-lg--line-height: 34px;
+  --text-logo-lg--font-weight: 600;
+  --text-logo-xl: 28px;
+  --text-logo-xl--line-height: 39px;
+  --text-logo-xl--font-weight: 600;
+
+  /* ── Радіуси ── */
+  --radius-*: initial;
+  --radius-sm: 5px; /* чекбокс */
+  --radius-md: 10px; /* поля, кнопки, логотип у картці */
+  --radius-lg: 12px; /* логотип на деталях */
+  --radius-xl: 16px; /* картки (desktop) */
+  --radius-2xl: 20px; /* картки (mobile) */
+  --radius-pill: 999px; /* теги, бейджі */
+
+  /* ── Тіні: у макеті немає, лише для модалок (не з макета) ── */
+  --shadow-*: initial;
+  --shadow-overlay: 0 8px 24px rgb(31 44 71 / 0.18);
+
+  /* ── Ширини ── */
+  --container-page: 1200px; /* контент сторінки */
+  --container-text: 760px; /* опис вакансії */
+  --container-modal: 440px;
+
+  /* ── Анімації (не з макета) ── */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --animate-modal-in: modal-in 200ms var(--ease-standard);
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-page font-sans text-body text-fg antialiased;
+  }
+
+  a {
+    @apply text-link no-underline;
+  }
+
+  a:hover {
+    @apply text-link-hover;
+  }
+
+  ::placeholder {
+    @apply text-fg-muted opacity-100;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Фокус лише з клавіатури */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
