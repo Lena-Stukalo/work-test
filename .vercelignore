@@ -1,0 +1,13 @@
+# Що не завантажувати на Vercel під час `vercel deploy` (збірка йде на їхньому боці)
+# Особиста адреса API: на Vercel вона задана змінною проєкту VITE_API_BASE_URL
+.env
+.env.*
+!.env.example
+# Макет компанії та службові файли
+design.fig
+__MACOSX
+.claude
+# Збираються на Vercel заново
+node_modules
+dist
+coverage
