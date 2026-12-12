@@ -12,6 +12,7 @@ src/
 │   ├── layout/       PageLayout, PageHeader
 │   ├── Loader/       спінер завантаження
 │   ├── ErrorBoundary.tsx  «Щось пішло не так» замість білого екрана
+│   ├── ConfigGuard.tsx    «Застосунок не налаштовано», якщо немає VITE_API_BASE_URL (видно й у продакшні)
 │   ├── Icon/         іконки з макета (icons.ts, згенеровано) + власні в тому ж стилі (extraIcons.ts)
 │   ├── vacancy/      VacancyCard, VacancyList, скелетони
 │   └── favorites/    FavoritesLink

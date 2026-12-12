@@ -13,6 +13,8 @@ import { VacancyList, VacancyListSkeleton } from '@/components/vacancy/VacancyLi
 import { pluralize } from '@/lib/format'
 import { useFavoriteVacancies } from '@/state'
 
+type FavoritesQuery = ReturnType<typeof useFavoriteVacancies>
+
 /** «Переглянуто 20 з 41 вакансії». Після «з» — родовий відмінок. */
 function scannedText(scanned: number, total: number) {
   return `Переглянуто ${scanned} з ${total} ${pluralize(total, ['вакансії', 'вакансій', 'вакансій'])}`
@@ -26,36 +28,8 @@ function scannedText(scanned: number, total: number) {
  * поки сторінки не закінчаться.
  */
 export function FavoritesPage() {
-  const {
-    data,
-    isPending,
-    isError,
-    refetch,
-    isRefetching,
-    hasNextPage,
-    fetchNextPage,
-    isFetchingNextPage,
-    isFetchNextPageError,
-  } = useFavoriteVacancies()
-
-  const count = data?.favorites.length ?? 0
-
-  const loadMore = (
-    <Button
-      variant="secondary"
-      onClick={() => fetchNextPage()}
-      isLoading={isFetchingNextPage}
-      aria-describedby="favorites-progress"
-    >
-      Завантажити більше
-    </Button>
-  )
-
-  const loadMoreError = isFetchNextPageError && !isFetchingNextPage && (
-    <Text role="alert" variant="body-sm" color="danger-fg">
-      Не вдалося завантажити наступні вакансії. Спробуйте ще раз.
-    </Text>
-  )
+  const favorites = useFavoriteVacancies()
+  const count = favorites.data?.favorites.length ?? 0
 
   return (
     <PageLayout>
@@ -71,52 +45,90 @@ export function FavoritesPage() {
         )}
       </PageHeader>
 
-      {isPending ? (
-        <VacancyListSkeleton />
-      ) : isError && !data ? (
-        <QueryErrorState
-          title="Не вдалося завантажити збережені вакансії"
-          onRetry={() => refetch()}
-          isRetrying={isRefetching}
-        />
-      ) : count === 0 && hasNextPage ? (
-        // Переглянули не все: збережені можуть бути далі
-        <StateMessage
-          icon={<Icon name="heart" />}
-          title="У переглянутих вакансіях збережених немає"
-          description={
-            <span id="favorites-progress">
-              {scannedText(data!.scanned, data!.total)}. Завантажте більше, щоб шукати далі.
-            </span>
-          }
-          action={
-            <div className="flex flex-col items-center gap-2">
-              {loadMore}
-              {loadMoreError}
-            </div>
-          }
-        />
-      ) : count === 0 ? (
-        <StateMessage
-          icon={<Icon name="heart" />}
-          title="Тут поки порожньо"
-          description="Натисніть на сердечко біля вакансії, щоб зберегти її й повернутися до неї пізніше."
-          action={<ButtonLink to="/">Перейти до вакансій</ButtonLink>}
-        />
-      ) : (
-        <>
-          <VacancyList vacancies={data!.favorites} label="Збережені вакансії" />
-          {hasNextPage && (
-            <div className="flex flex-col items-center gap-3">
-              <Text id="favorites-progress" variant="body-sm" color="fg-muted" aria-live="polite">
-                {scannedText(data!.scanned, data!.total)}
-              </Text>
-              {loadMore}
-              {loadMoreError}
-            </div>
-          )}
-        </>
-      )}
+      <FavoritesContent query={favorites} />
     </PageLayout>
+  )
+}
+
+/** Що показати під заголовком: стан за станом, ранніми return. */
+function FavoritesContent({ query }: { query: FavoritesQuery }) {
+  const { data, isPending, refetch, isRefetching, hasNextPage } = query
+
+  if (isPending) return <VacancyListSkeleton />
+
+  // Не pending і без даних — перше завантаження впало
+  if (!data) {
+    return (
+      <QueryErrorState
+        title="Не вдалося завантажити збережені вакансії"
+        onRetry={() => refetch()}
+        isRetrying={isRefetching}
+      />
+    )
+  }
+
+  const { favorites, scanned, total } = data
+
+  if (favorites.length === 0 && hasNextPage) {
+    // Переглянули не все: збережені можуть бути далі
+    return (
+      <StateMessage
+        icon={<Icon name="heart" />}
+        title="У переглянутих вакансіях збережених немає"
+        description={
+          <span id="favorites-progress">
+            {scannedText(scanned, total)}. Завантажте більше, щоб шукати далі.
+          </span>
+        }
+        action={<LoadMore query={query} />}
+      />
+    )
+  }
+
+  if (favorites.length === 0) {
+    return (
+      <StateMessage
+        icon={<Icon name="heart" />}
+        title="Тут поки порожньо"
+        description="Натисніть на сердечко біля вакансії, щоб зберегти її й повернутися до неї пізніше."
+        action={<ButtonLink to="/">Перейти до вакансій</ButtonLink>}
+      />
+    )
+  }
+
+  return (
+    <>
+      <VacancyList vacancies={favorites} label="Збережені вакансії" />
+      {hasNextPage && (
+        <div className="flex flex-col items-center gap-3">
+          <Text id="favorites-progress" variant="body-sm" color="fg-muted" aria-live="polite">
+            {scannedText(scanned, total)}
+          </Text>
+          <LoadMore query={query} />
+        </div>
+      )}
+    </>
+  )
+}
+
+/** «Завантажити більше» з лоадером і помилкою наступної порції. */
+function LoadMore({ query }: { query: FavoritesQuery }) {
+  const { fetchNextPage, isFetchingNextPage, isFetchNextPageError } = query
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <Button
+        variant="secondary"
+        onClick={() => fetchNextPage()}
+        isLoading={isFetchingNextPage}
+        aria-describedby="favorites-progress"
+      >
+        Завантажити більше
+      </Button>
+      {isFetchNextPageError && !isFetchingNextPage && (
+        <Text role="alert" variant="body-sm" color="danger-fg">
+          Не вдалося завантажити наступні вакансії. Спробуйте ще раз.
+        </Text>
+      )}
+    </div>
   )
 }

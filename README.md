@@ -19,6 +19,9 @@
    # VITE_API_BASE_URL=https://vacancies-test-task-middle-api.jobs-sandbox.workers.dev/c/<токен>/api
    ```
 
+   Без цієї змінної застосунок не падає мовчки: на екрані — «Застосунок не налаштовано» з
+   підказкою, що саме задати (так само й на хостингу, якщо змінну забули).
+
 3. Встановіть залежності й запустіть:
 
    ```bash
@@ -111,7 +114,7 @@ React Hook Form + zod, Vitest + Testing Library + MSW.
 ```
 src/
 ├── pages/        сторінки (маршрути)
-├── components/   UI-кіт (ui/), лейаут, лоадер, іконки, ErrorBoundary, картка й форма вакансій
+├── components/   UI-кіт (ui/), лейаут, лоадер, іконки, ErrorBoundary, ConfigGuard, картка й форма вакансій
 ├── modals/       базова модалка, модалка помилки, провайдер
 ├── state/        TanStack Query: ключі, queryOptions, хуки, optimistic update
 ├── api/          HTTP-клієнт, zod-схеми відповідей, типи, формат параметрів списку

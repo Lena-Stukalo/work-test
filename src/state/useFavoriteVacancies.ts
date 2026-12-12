@@ -27,7 +27,7 @@ function selectFavorites(data: InfiniteData<FavoritesBatch>): FavoritesView {
 }
 
 /**
- * Збережені вакансії порціями (див. api/favorites.ts — чому це обхід сторінок):
+ * Збережені вакансії порціями (див. state/favoritesBatches.ts — чому це обхід сторінок):
  * `fetchNextPage()` вантажить ще 2 сторінки, `hasNextPage` — чи лишились непереглянуті.
  */
 export function useFavoriteVacancies() {

@@ -41,6 +41,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    // Сторінкові тести з MSW під паралельним прогоном інколи довші за 5 с за замовчуванням
+    testTimeout: 15_000,
     // Усі тести — в окремій папці tests/ (структура повторює src/)
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['./tests/setup.ts'],

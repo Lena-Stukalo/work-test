@@ -27,8 +27,6 @@ export function useToggleFavorite(vacancy: Vacancy) {
 
   const mutation = useMutation<void, Error, Variables, Context>({
     mutationKey: favoriteMutationKey,
-    // Мутації не повторюються автоматично (retry за замовчуванням 0) — і так і треба:
-    // збереження не повторюємо мовчки, помилку показує модалка з кнопкою «Спробувати ще раз»
     scope: { id: `favorite-${vacancy.id}` },
     mutationFn: ({ vacancy: v, isFavorite }) =>
       isFavorite ? addFavorite(v.id) : removeFavorite(v.id),
@@ -36,6 +34,8 @@ export function useToggleFavorite(vacancy: Vacancy) {
       await queryClient.cancelQueries({ queryKey: vacancyKeys.all })
       return { rollback: applyFavoriteToCache(queryClient, v, isFavorite) }
     },
+    // Мутація не повторюється автоматично (retry за замовчуванням 0), і так і треба: збереження
+    // не повторюємо мовчки — відкат і модалка з кнопкою «Спробувати ще раз», повтор — за згодою
     onError: (error, variables, context) => {
       context?.rollback()
       const { message, retryable } = describeError(error)
