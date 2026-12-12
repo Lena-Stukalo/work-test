@@ -1,0 +1,6 @@
+dist
+node_modules
+__MACOSX
+design.fig
+package-lock.json
+API.md

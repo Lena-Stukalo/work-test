@@ -1,0 +1,16 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+!.env.example
+__MACOSX
+.DS_Store
+*.tsbuildinfo
+coverage
+
+# Локальні налаштування середовища розробки (Claude Code)
+.claude/
+
+# Макет компанії: джерело для теми, у репозиторій не додаємо
+design.fig
